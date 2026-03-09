@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Guide - 5-dars: Rasm bilan ishlash</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0F172A; color: #e2e8f0; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        .pdp-cyan { color: #00D1D1; }
+        .bg-pdp-cyan { background-color: #00D1D1; }
+        .border-pdp-cyan { border-color: #00D1D1; }
+
+        .glass-nav { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0, 209, 209, 0.1); }
+        .timeline-container { position: relative; padding-left: 2.5rem; }
+        .timeline-line { position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #00D1D1 0%, #1E293B 100%); }
+
+        .step-card { background: #1E293B; border: 1px solid #334155; transition: all 0.3s ease; position: relative; }
+        .step-card:hover { border-color: #00D1D1; box-shadow: 0 0 20px rgba(0, 209, 209, 0.05); transform: translateY(-2px); }
+        .step-dot { position: absolute; left: -2.9rem; top: 1.5rem; width: 16px; height: 16px; border-radius: 50%; background: #0F172A; border: 3px solid #00D1D1; z-index: 10; }
+
+        .teacher-tip { background: rgba(0, 209, 209, 0.1); border-left: 4px solid #00D1D1; padding: 1.2rem; border-radius: 0 12px 12px 0; margin: 1.5rem 0; }
+        .danger-zone { background: rgba(239, 68, 68, 0.1); border-left: 4px solid #ef4444; padding: 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+
+        .pdp-badge { background: rgba(0, 209, 209, 0.1); color: #00D1D1; padding: 4px 12px; border-radius: 6px; font-size: 11px; font-weight: 800; border: 1px solid rgba(0, 209, 209, 0.2); letter-spacing: 0.5px; }
+
+        .pdp-logo-circle { width: 38px; height: 38px; background: #00D1D1; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(0, 209, 209, 0.3); }
+        .pdp-logo-icon { width: 22px; height: 11px; background: #0F172A; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <nav class="glass-nav fixed w-full top-0 z-50 h-16 flex items-center justify-between px-6">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-slate-800 border border-pdp-cyan flex items-center justify-center text-pdp-cyan shadow-[0_0_10px_rgba(0,209,209,0.3)]">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-white text-sm md:text-base leading-none">Teacher<span class="text-pdp-cyan">Guide</span></h1>
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-1">5-dars: Rasm bilan ishlash</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <div class="flex flex-col items-end leading-none">
+                <span class="text-white font-black text-lg tracking-tighter">PDP</span>
+                <span class="text-pdp-cyan font-bold text-[10px] tracking-tight">Junior</span>
+            </div>
+            <div class="pdp-logo-circle">
+                <div class="pdp-logo-icon"><span class="text-[7px] text-pdp-cyan font-bold">&gt;_</span></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-28 pb-20 px-4 md:px-8 max-w-4xl mx-auto">
+
+        <!-- Lesson Goals -->
+        <section class="mb-12 bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-3xl border border-pdp-cyan/20 relative overflow-hidden shadow-2xl">
+            <div class="absolute -right-10 -top-10 text-9xl text-slate-700 opacity-20"><i class="fas fa-image"></i></div>
+            <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3 relative z-10">
+                <i class="fas fa-bullseye text-pdp-cyan"></i> Darsning asosiy maqsadlari
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 relative z-10">
+                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                    <p class="text-xs text-gray-300"><b class="text-pdp-cyan">Vizualizatsiya:</b> O'quvchilarga o'yinlarni rasm va personajlar orqali qiziqarli qilishni o'rgatish (load, blit).</p>
+                </div>
+                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                    <p class="text-xs text-gray-300"><b class="text-pdp-cyan">Fizika:</b> Gravitatsiya va sakrash mantiqini matematik formula yordamida tushuntirish.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Path -->
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <!-- STEP 1: Review -->
+            <div class="mb-12 relative">
+                <div class="step-dot"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl shadow-xl">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                        <span class="pdp-badge flex items-center gap-2"><i class="far fa-clock"></i> 00:00 - 00:10 (10 daqiqa)</span>
+                        <div class="text-blue-400 font-bold text-xs bg-blue-400/10 px-3 py-1 rounded-full uppercase">Review</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">4-dars: To'qnashuvlar tahlili</h3>
+                    <div class="space-y-4 text-sm text-gray-400">
+                        <p>O'quvchilar <b>objects.py</b> dan foydalanishni qanchalik tushunishganini tekshiring. Diamond Collector yoki Tetris vazifalarini ko'rib chiqing.</p>
+                        <ul class="list-disc ml-5 space-y-2">
+                            <li>Obyektlar to'qnashganini qanday aniqlashgan?</li>
+                            <li>Klasslar alohida faylda yozilganmi?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Topic Introduction -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-pdp-cyan"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl shadow-xl border-l-4 border-pdp-cyan">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                        <span class="pdp-badge flex items-center gap-2"><i class="far fa-clock"></i> 00:10 - 00:50 (40 daqiqa)</span>
+                        <div class="text-pdp-cyan font-bold text-xs bg-pdp-cyan/10 px-3 py-1 rounded-full uppercase">Topic A</div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6">Rasmlar bilan ishlash asoslari</h3>
+
+                    <div class="space-y-6 text-sm text-gray-400 leading-relaxed">
+                        <p><b>Load va Blit:</b> Student saytidagi 2-3 slaydlardan foydalanib, rasmni yuklash va koordinatalar tizimini tushuntiring. "Blit" — bu rasm qatlamini ekran qatlamiga yopishtirish ekanini ta'kidlang.</p>
+
+                        <div class="teacher-tip">
+                            <h4 class="text-white font-bold mb-2"><i class="fas fa-lightbulb text-yellow-400 mr-2"></i> Metodik maslahat:</h4>
+                            <p class="text-xs">O'quvchilarga rasm fayl nomi koddagi nom bilan bir xil bo'lishi va bitta papkada turishi kerakligini bir necha bor eslatib o'ting. Aksariyat xatolar fayl topilmasligidan kelib chiqadi.</p>
+                        </div>
+
+                        <p><b>Amaliyot:</b> Student saytidagi "Mustaqil ish 1"ni bajartiring. O'quvchilar xohlagan personajini ekranga chiqarib ko'rishsin.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: Break -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-orange-400"></div>
+                <div class="bg-orange-500/10 border border-orange-500/20 p-5 rounded-2xl flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center text-orange-400"><i class="fas fa-coffee"></i></div>
+                        <span class="text-sm font-bold text-orange-300 uppercase tracking-widest">Tanaffus</span>
+                    </div>
+                    <span class="text-xs px-4 py-1 bg-orange-500/20 rounded-lg text-orange-400 font-bold border border-orange-500/30">5 daqiqa</span>
+                </div>
+            </div>
+
+            <!-- STEP 4: Advanced Logic -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-purple-500"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl shadow-xl border-l-4 border-purple-500">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                        <span class="pdp-badge flex items-center gap-2 bg-purple-500/10 text-purple-400 border-purple-500/30"><i class="far fa-clock"></i> 00:55 - 01:30 (35 daqiqa)</span>
+                        <div class="text-purple-400 font-bold text-xs bg-purple-400/10 px-3 py-1 rounded-full uppercase">Topic B</div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6">Transformatsiya va Sakrash fizikasi</h3>
+
+                    <div class="space-y-6 text-sm text-gray-400 leading-relaxed">
+                        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                            <h4 class="text-pdp-cyan font-bold mb-2">Transformatsiyalar (Scale, Rotate, Flip):</h4>
+                            <p class="text-xs mb-4">Student saytidagi interaktiv slaydlarni (6, 7, 8-betlar) ko'rsating. O'quvchilar rasm o'lchamini o'zgartirish va akslantirish (flip) orqali personaj harakatini tabiiyroq qilishini tushunishsin.</p>
+                        </div>
+
+                        <div class="danger-zone">
+                            <h4 class="text-white font-bold text-xs mb-1 uppercase tracking-widest italic"><i class="fas fa-exclamation-triangle mr-2"></i> Jump Physics Trap:</h4>
+                            <p class="text-[11px]">Sakrashda <code>y</code> koordinatasi tepaga chiqadi, lekin koddagi formula <code>y -= jump_speed</code> bo'lishi kerak. Gravitatsiyani <code>jump_speed -= 1</code> orqali tezlikni kamaytirib borish bilan tushuntiring.</p>
+                        </div>
+
+                        <p><b>Mustaqil ish 2:</b> Sakrash mantiqini yozib, <code>pygame.time.delay(30)</code> qo'shishni o'quvchilar bilan birga tekshiring (Slayd 9-10-11).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 5: Homework Assignment -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-pink-500"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl shadow-xl border-t-4 border-pink-500 bg-gradient-to-b from-pink-500/5 to-transparent text-left">
+                    <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-3"><i class="fas fa-home text-pink-500"></i> Vazifalar tushuntirishi</h3>
+
+                    <div class="space-y-6">
+                        <div class="bg-slate-800/60 p-5 rounded-2xl border border-slate-700">
+                            <h4 class="text-sm font-bold text-pdp-cyan mb-3 uppercase tracking-tighter">Soccer Game (Slayd 13)</h4>
+                            <p class="text-[11px] text-gray-400 mb-4 leading-relaxed">O'quvchilarga "W, A, D" (Slayd 12 simulyatsiyasi) boshqaruvini berishni va to'p sakraganda biroz o'lchami o'zgarishini (extra) tushuntiring.</p>
+                            <div class="flex gap-2">
+                                <span class="bg-slate-700 px-3 py-1 rounded text-[10px]">W: Sakrash</span>
+                                <span class="bg-slate-700 px-3 py-1 rounded text-[10px]">A/D: Yurish</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigo-500/10 p-5 rounded-2xl border border-indigo-500/20">
+                            <h4 class="text-sm font-bold text-indigo-400 mb-3 uppercase tracking-tighter">Qo'shimcha: Screenshot bo'yicha (Slayd 13)</h4>
+                            <p class="text-[11px] text-gray-400 italic">"Pygame (Scale), Tkinter (Rotate) va Turtle (Flip) obyektlarini bitta oynaga jamlab chiqarishni so'rang. Bu ularning barcha transformatsiyalarni o'zlashtirganini ko'rsatadi."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Teacher Checklist -->
+    <section class="max-w-4xl mx-auto px-4 md:px-8 mb-20">
+        <div class="bg-slate-900 border border-pdp-cyan/10 p-8 rounded-[2.5rem]">
+            <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2"><i class="fas fa-clipboard-check text-pdp-cyan"></i> O'qituvchi uchun Checklist</h3>
+            <ul class="text-xs text-gray-500 space-y-4">
+                <li class="flex items-center gap-4"><div class="w-2 h-2 bg-pdp-cyan rounded-full"></div><span>Barcha o'quvchilar rasmlarni import qila oldimi (blit muvaffaqiyatlimi)?</span></li>
+                <li class="flex items-center gap-4"><div class="w-2 h-2 bg-pdp-cyan rounded-full"></div><span>Sakrashda personaj yerda to'xtash sharti (y >= 300) to'g'ri yozildimi?</span></li>
+                <li class="flex items-center gap-4"><div class="w-2 h-2 bg-pdp-cyan rounded-full"></div><span>FPS uchun <code>time.delay</code> yoki <code>Clock.tick</code> farqi tushuntirildimi?</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-gray-600 text-[10px] border-t border-slate-800">
+        <p class="font-bold tracking-[3px] uppercase">PDP JUNIOR | ACADEMIC DEPARTMENT &copy; 2026</p>
+    </footer>
+
+</body>
+</html>
